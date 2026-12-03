@@ -1286,7 +1286,7 @@ function updateMission(dt){
     if(near(m.B,4.5)) completeMission(m.reward,'The parcel arrived on time. '+money(m.reward)+'.');
   } else if(m.type==='chop'){
     const c=player.car;
-    if(c&&!c.repo&&near(m.target,6)&&slow()){ const pay=Math.round(CAR_VALUE[c.kind]*Math.max(.2,c.health/100)/10)*10, kind=c.kind; exitCar(true); removeVehicle(c); completeMission(pay,'The chop shop paid '+money(pay)+' for the '+kind+'.'); }
+    if(c&&!c.repo&&near(m.target,6)&&slow()){ const pay=Math.round((CAR_VALUE[c.kind]||300)*Math.max(.2,c.health/100)/10)*10, kind=c.kind; exitCar(true); removeVehicle(c); completeMission(pay,'The chop shop paid '+money(pay)+' for the '+kind+'.'); }
   } else if(m.type==='debt'||m.type==='prank'){
     if(m.ped) m.target={x:m.ped.x,z:m.ped.z};
   }
